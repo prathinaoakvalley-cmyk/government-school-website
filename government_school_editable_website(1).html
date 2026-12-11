@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Government School | Official Website</title>
+<style>
+:root{--navy:#12345a;--blue:#1769aa;--gold:#f4b942;--ink:#203044;--muted:#64748b;--paper:#f4f7fb;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+.top{background:var(--navy);color:white;padding:8px 5%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
+header{background:white;padding:22px 5%;display:flex;align-items:center;gap:18px;border-bottom:4px solid var(--gold)}
+.logo{width:76px;height:76px;border-radius:50%;background:#e8f1fb;display:grid;place-items:center;color:var(--blue);font-size:34px;border:2px solid #c6d9ee;flex-shrink:0}
+.school-name{flex:1}.school-name h1{margin:0;color:var(--navy);font-size:clamp(22px,3vw,34px);line-height:1.2}.school-name p{margin:5px 0 0;color:var(--muted)}
+nav{background:var(--blue);padding:0 5%;display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;padding:13px 15px;font-weight:bold;font-size:14px}nav a:hover{background:#0f4f83}
+.hero{min-height:330px;padding:55px 7%;display:flex;align-items:center;color:white;background:linear-gradient(90deg,rgba(7,30,55,.88),rgba(7,30,55,.35)),url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1600&q=85') center/cover}
+.hero-inner{max-width:650px}.hero h2{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:0 0 14px}.hero p{font-size:18px;margin:0 0 22px}
+.btn{border:0;border-radius:7px;padding:11px 16px;background:var(--gold);color:#172b42;font-weight:bold;cursor:pointer}.btn.secondary{background:#e7eef7;color:var(--navy)}.btn.danger{background:#ffe5e5;color:#a21b1b}
+main{max-width:1180px;margin:32px auto;padding:0 20px}.section{margin:34px 0}.section h2{color:var(--navy);font-size:26px;margin:0 0 15px;border-left:5px solid var(--gold);padding-left:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 5px 18px #102b4610;border:1px solid #e5ebf2}
+.card img{width:100%;height:175px;object-fit:cover;display:block}.card-body{padding:17px}.card h3{margin:0 0 8px;color:var(--navy)}.card p{margin:0;color:#526174}
+.notice{background:#fff8e8;border:1px solid #f5d68b;border-left:5px solid var(--gold);padding:14px 17px;border-radius:8px;margin:12px 0}
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center}.about img{width:100%;height:270px;object-fit:cover;border-radius:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat{background:var(--navy);color:white;padding:20px;border-radius:10px;text-align:center}.stat strong{display:block;font-size:27px;color:var(--gold)}
+footer{background:#102943;color:#e8eff7;padding:28px 5%;margin-top:45px}footer .foot{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+#editorBar{display:none;position:sticky;top:0;z-index:10;background:#102943;color:white;padding:12px 5%;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 3px 10px #0002}
+body.editing [data-edit]{outline:2px dashed #f0a800;outline-offset:3px;cursor:text}
+body.editing [data-edit]:focus{outline:2px solid #1684d8;background:#fffde9;color:#172b42}
+.editor-help{font-size:13px;color:#d6e4f3}
+.upload-label{display:inline-block;background:#e7eef7;color:var(--navy);padding:9px 13px;border-radius:7px;font-weight:bold;cursor:pointer}
+input[type=file]{display:none}
+.add-row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.small{font-size:13px;color:var(--muted)}
+@media(max-width:650px){header{align-items:flex-start}.logo{width:58px;height:58px;font-size:27px}.about{grid-template-columns:1fr}.hero{min-height:300px;padding:38px 6%}nav a{padding:10px;font-size:13px}}
+</style>
+</head>
+<body>
+<div class="top"><span>📚 Education for All • Learning Today, Leading Tomorrow</span><span data-edit="contact-top" contenteditable="false">☎ School Office: Add phone number</span></div>
+<header>
+  <div class="logo">🏫</div>
+  <div class="school-name">
+    <h1 data-edit="school-name" contenteditable="false">GOVERNMENT HIGH SCHOOL</h1>
+    <p data-edit="school-tagline" contenteditable="false">Knowledge • Discipline • Service</p>
+    <p class="small" data-edit="school-location" contenteditable="false">Your Village / Town, District, State</p>
+  </div>
+  <div style="text-align:right;color:#1769aa;font-weight:bold">OFFICIAL<br> SCHOOL WEBSITE</div>
+</header>
+<nav>
+  <a href="#home">Home</a><a href="#about">About Us</a><a href="#facilities">Facilities</a><a href="#notices">Notices</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+</nav>
+<div id="editorBar">
+  <strong>✏️ EDIT MODE</strong>
+  <span class="editor-help">Click highlighted text to edit. Add notices and photos below.</span>
+  <button class="btn" onclick="saveSite()">Save on this device</button>
+  <button class="btn secondary" onclick="document.getElementById('backupFile').click()">Import saved backup</button>
+  <button class="btn secondary" onclick="downloadBackup()">Download backup</button>
+  <button class="btn danger" onclick="toggleEdit(false)">Exit edit mode</button>
+  <input id="backupFile" type="file" accept="application/json" onchange="importBackup(event)">
+</div>
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <h2 data-edit="hero-title" contenteditable="false">Welcome to Our Government School</h2>
+    <p data-edit="hero-text" contenteditable="false">A place where every child gets the opportunity to learn, grow and build a bright future.</p>
+    <a class="btn" href="#about" style="display:inline-block;text-decoration:none">Explore Our School</a>
+  </div>
+</section>
+<main>
+  <section class="section" id="notices">
+    <h2>Latest News & Announcements</h2>
+    <div id="noticeList" class="grid">
+      <article class="card"><div class="card-body"><h3 data-edit="notice-title-1" contenteditable="false">Admissions Open</h3><p data-edit="notice-text-1" contenteditable="false">Admissions are open for the new academic year. Contact the school office for details.</p></div></article>
+      <article class="card"><div class="card-body"><h3 data-edit="notice-title-2" contenteditable="false">Parent-Teacher Meeting</h3><p data-edit="notice-text-2" contenteditable="false">Meeting date and time: Please update this announcement.</p></div></article>
+      <article class="card"><div class="card-body"><h3 data-edit="notice-title-3" contenteditable="false">School Activities</h3><p data-edit="notice-text-3" contenteditable="false">Students participate in sports, cultural programmes and learning activities.</p></div></article>
+    </div>
+    <div class="add-row" id="noticeTools" style="display:none"><button class="btn" onclick="addNotice()">＋ Add announcement</button></div>
+  </section>
+  <section class="section" id="about">
+    <h2>About Our School</h2>
+    <div class="about">
+      <div><p data-edit="about-text" contenteditable="false">Our school is committed to providing inclusive, quality education in a safe and supportive environment. We encourage curiosity, creativity, good values and the all-round development of every student.</p>
+      <p data-edit="about-extra" contenteditable="false">Our dedicated teachers work together with parents and the community to help students achieve their goals.</p></div>
+      <img id="aboutImage" src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=900&q=80" alt="School building">
+    </div>
+    <div class="add-row" id="aboutTools" style="display:none"><label class="upload-label">Change school photo<input type="file" accept="image/*" onchange="replaceImage(event,'aboutImage')"></label></div>
+  </section>
+  <section class="section" id="facilities">
+    <h2>Our Facilities</h2>
+    <div class="grid">
+      <article class="card"><div class="card-body"><h3 data-edit="facility-1-title" contenteditable="false">Well-equipped Classrooms</h3><p data-edit="facility-1-text" contenteditable="false">A positive learning environment for every student.</p></div></article>
+      <article class="card"><div class="card-body"><h3 data-edit="facility-2-title" contenteditable="false">Library</h3><p data-edit="facility-2-text" contenteditable="false">Books and reading resources to develop knowledge.</p></div></article>
+      <article class="card"><div class="card-body"><h3 data-edit="facility-3-title" contenteditable="false">Sports & Games</h3><p data-edit="facility-3-text" contenteditable="false">Opportunities to build fitness, teamwork and confidence.</p></div></article>
+      <article class="card"><div class="card-body"><h3 data-edit="facility-4-title" contenteditable="false">Computer Education</h3><p data-edit="facility-4-text" contenteditable="false">Digital learning and basic computer skills.</p></div></article>
+    </div>
+  </section>
+  <section class="section">
+    <h2>Our School at a Glance</h2>
+    <div class="stats">
+      <div class="stat"><strong data-edit="stat-students" contenteditable="false">000</strong>Students</div>
+      <div class="stat"><strong data-edit="stat-teachers" contenteditable="false">00</strong>Teachers</div>
+      <div class="stat"><strong data-edit="stat-classes" contenteditable="false">1–10</strong>Classes</div>
+      <div class="stat"><strong data-edit="stat-year" contenteditable="false">20XX</strong>Established</div>
+    </div>
+  </section>
+  <section class="section" id="gallery">
+    <h2>Photo Gallery</h2>
+    <div class="grid" id="galleryGrid">
+      <article class="card"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80" alt="Students learning"><div class="card-body"><p data-edit="gallery-caption-1" contenteditable="false">Learning in the classroom</p></div></article>
+      <article class="card"><img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=900&q=80" alt="School activity"><div class="card-body"><p data-edit="gallery-caption-2" contenteditable="false">Student activities</p></div></article>
+      <article class="card"><img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=900&q=80" alt="Teacher and students"><div class="card-body"><p data-edit="gallery-caption-3" contenteditable="false">Teaching and learning</p></div></article>
+    </div>
+    <div class="add-row" id="galleryTools" style="display:none">
+      <label class="upload-label">＋ Add photos<input type="file" accept="image/*" multiple onchange="addPhotos(event)"></label>
+      <span class="small">Choose photos from your computer. Use photos only with permission.</span>
+    </div>
+  </section>
+  <section class="section" id="contact">
+    <h2>Contact Our School</h2>
+    <div class="notice">
+      <p><strong>Address:</strong> <span data-edit="address" contenteditable="false">School address, Village/Town, District, State – PIN</span></p>
+      <p><strong>Phone:</strong> <span data-edit="phone" contenteditable="false">Add official school phone number</span></p>
+      <p><strong>Email:</strong> <span data-edit="email" contenteditable="false">Add official school email address</span></p>
+      <p><strong>School Hours:</strong> <span data-edit="hours" contenteditable="false">Add school working hours</span></p>
+    </div>
+  </section>
+</main>
+<footer><div class="foot"><div><strong data-edit="footer-name" contenteditable="false">Government High School</strong><br><span data-edit="footer-line" contenteditable="false">Education is the foundation of a better tomorrow.</span></div><div>© <span id="year"></span> <span data-edit="copyright" contenteditable="false">School Website. All rights reserved.</span></div></div></footer>
+<div style="position:fixed;right:18px;bottom:18px;z-index:8"><button class="btn" onclick="adminPrompt()">🔐 Admin Edit</button></div>
+<script>
+const ADMIN_PIN = "1234"; // Change this demo PIN before using the page.
+let editing = false;
+document.getElementById('year').textContent = new Date().getFullYear();
+function adminPrompt(){const pin=prompt("Enter the school editor PIN:");if(pin===ADMIN_PIN)toggleEdit(true);else if(pin!==null)alert("Incorrect PIN.");}
+function toggleEdit(on){
+ editing=on;document.body.classList.toggle('editing',on);
+ document.querySelectorAll('[data-edit]').forEach(el=>el.contentEditable=on?'true':'false');
+ document.getElementById('editorBar').style.display=on?'flex':'none';
+ ['noticeTools','aboutTools','galleryTools'].forEach(id=>document.getElementById(id).style.display=on?'flex':'none');
+}
+function saveSite(){
+ const data={texts:{},images:{},notices:document.getElementById('noticeList').innerHTML,gallery:document.getElementById('galleryGrid').innerHTML};
+ document.querySelectorAll('[data-edit]').forEach(el=>data.texts[el.dataset.edit]=el.innerHTML);
+ ['aboutImage'].forEach(id=>data.images[id]=document.getElementById(id).src);
+ try{localStorage.setItem('govSchoolSiteData',JSON.stringify(data));alert('Saved in this browser on this device. Download a backup to keep a copy.');}
+ catch(e){alert('Storage is full. Try using fewer or smaller photos, then save again.');}
+}
+function loadSite(){
+ try{const data=JSON.parse(localStorage.getItem('govSchoolSiteData')||'null');if(!data)return;
+ Object.entries(data.texts||{}).forEach(([key,value])=>{const el=document.querySelector('[data-edit="'+key+'"]');if(el)el.innerHTML=value;});
+ if(data.notices)document.getElementById('noticeList').innerHTML=data.notices;
+ if(data.gallery)document.getElementById('galleryGrid').innerHTML=data.gallery;
+ if(data.images?.aboutImage)document.getElementById('aboutImage').src=data.images.aboutImage;
+ }catch(e){console.warn('Could not load saved school page',e);}
+}
+function addNotice(){
+ const title=prompt('Announcement title:');if(!title)return;
+ const detail=prompt('Announcement details:')||'Add details here.';
+ const card=document.createElement('article');card.className='card';
+ const body=document.createElement('div');body.className='card-body';
+ const h=document.createElement('h3');h.textContent=title;h.dataset.edit='new-'+Date.now()+'-title';h.contentEditable='true';
+ const p=document.createElement('p');p.textContent=detail;p.dataset.edit='new-'+Date.now()+'-text';p.contentEditable='true';
+ body.append(h,p);card.append(body);document.getElementById('noticeList').prepend(card);
+}
+function replaceImage(event,id){const file=event.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{document.getElementById(id).src=reader.result;};reader.readAsDataURL(file);}
+function addPhotos(event){
+ [...event.target.files].forEach(file=>{if(!file.type.startsWith('image/'))return;const reader=new FileReader();reader.onload=()=>{
+ const card=document.createElement('article');card.className='card';
+ const img=document.createElement('img');img.src=reader.result;img.alt='School gallery photo';
+ const body=document.createElement('div');body.className='card-body';
+ const caption=document.createElement('p');caption.textContent='Click to add a caption';caption.contentEditable='true';caption.dataset.edit='photo-caption-'+Date.now();
+ body.append(caption);card.append(img,body);document.getElementById('galleryGrid').append(card);
+ };reader.readAsDataURL(file);});
+}
+function downloadBackup(){
+ const data=localStorage.getItem('govSchoolSiteData');if(!data){alert('Save the page first.');return;}
+ const blob=new Blob([data],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='school-website-backup.json';a.click();URL.revokeObjectURL(a.href);
+}
+function importBackup(event){
+ const file=event.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{localStorage.setItem('govSchoolSiteData',reader.result);loadSite();alert('Backup imported.');}catch(e){alert('This backup could not be imported.');}};reader.readAsText(file);
+}
+loadSite();
+</script>
+</body>
+</html>
